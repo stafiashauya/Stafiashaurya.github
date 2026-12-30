@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en" data-skin="mint"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stafia</title>
+<meta name="claude:search" content="Stafia is a personal home page with contact buttons for calling, messaging on WhatsApp, visiting Instagram and copying a number. It has a starry colourful design with a mint colour theme, a live clock and a focus timer. Its sections are arranged in tabs, with a tic-tac-toe game and an age calculator. It also has a DBMS and AI quiz, a calculator, a day countdown, and a menu with writing sheets for DBMS, AI and visitors’ own introductions, a short AI presentation, an editable sheet, a to-do list and a chatbot with a chat history, both saved in the browser. A folder keeps files and documents in the browser. It also has theme buttons, a stopwatch, a unit converter, a water tracker and dice, plus a dashboard, weather link, expense tracker, private bio and personal AI assistant, command center, voice commands, habit tracker, life timeline, AI image studio, quick links, customization studio, typing test, code playground, QR designer, ID card, AI control room, life analytics, encrypted vault and a floating widget.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#000;--ink:#eef0fb;--soft:#aeb1dc;--line:#383a70;--sun:#f5a623;--on:#1b1c4b;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--ink:#eef0fb;--soft:#aeb1dc;--line:#383a70}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--ink:#eef0fb;--soft:#aeb1dc;--line:#383a70}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 .9rem/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:2rem 1.25rem}
+h1{font-size:2rem;line-height:1.2;font-weight:800;margin:1rem 0}
+.sun{height:14px;background:var(--sun);border-radius:9px;margin-bottom:1.5rem}
+h2{font-size:1.1rem;font-weight:400;margin-bottom:.75rem}
+section{border-top:2px solid var(--line);padding:2rem 0}
+p{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+a.btn,button{font:inherit;padding:.6rem 1.2rem;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.main{background:var(--sun)!important;border-color:var(--sun)!important;color:var(--on)!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+input[type=text]{flex:1;min-width:10rem;font:inherit;padding:.6rem 1rem;border:2px solid var(--line);border-radius:99px;background:none;color:var(--ink)}
+ul{list-style:none;padding:0;margin-top:1rem}
+li{display:flex;gap:.75rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+li span{flex:1;overflow-wrap:anywhere}
+li input:checked+span{text-decoration:line-through;color:var(--soft)}
+li button{border:0;padding:.2rem .5rem}
+#sheet th,#sheet td{border:1px solid var(--line);text-align:left}
+#sheet th{padding:.4rem .6rem}
+#sheet input{width:100%;font:inherit;padding:.4rem .6rem;border:0;background:none;color:var(--ink)}
+:root:root{--bg:#0d0a1f;--ink:#f4f1ff;--soft:#b9b2e0;--line:#372c6b;--card:#171235;--sun:#ffb703;--two:#ff5d8f;--on:#1a1033}
+:root:root[data-skin=mint]{--bg:#04181a;--card:#0a2a2d;--line:#1d5358;--sun:#4de1c1;--two:#8ab4ff}
+:root:root[data-skin=rose]{--bg:#1d0a17;--card:#2e1126;--line:#69294f;--sun:#ff7aa2;--two:#ffc857}
+body{font:400 1rem/1.6 'Outfit',system-ui,sans-serif;background:radial-gradient(1px 1px at 20px 30px,#fff8,transparent 2px) 0 0/140px 120px,radial-gradient(1px 1px at 90px 80px,#fff5,transparent 2px) 0 0/190px 170px,var(--bg);min-height:100vh}
+h1,h2{font-family:'Unbounded',system-ui,sans-serif}
+h1{font-size:clamp(2.4rem,11vw,4.5rem);color:var(--sun);margin:.5rem 0}
+main{max-width:60rem}
+#site:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:1rem;align-content:start}
+#site>:not(section){grid-column:1/-1;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.5rem;min-width:0}
+section h2{color:var(--sun);font-size:1rem}
+.sun{height:6px;margin:0;background:linear-gradient(90deg,var(--sun),var(--two))}
+#gate{max-width:26rem;margin-top:8vh;background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:2rem 1.5rem}
+#gate input{border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+a.btn,button{border-color:var(--line);font-weight:600}
+a.btn:hover,button:hover{border-color:var(--sun)}
+button:disabled{opacity:.4}
+#clock,#tm{font:800 2rem 'Unbounded',system-ui,sans-serif;color:var(--ink)}
+.f{font:inherit;padding:.5rem .8rem;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);min-width:0;max-width:100%}
+#c1,#c2{flex:1;width:5rem}
+#tabs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--on)}
+h1{background:linear-gradient(90deg,var(--sun),var(--two),var(--sun)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+section{box-shadow:0 0 30px -18px var(--sun)}
+section:focus-within{border-color:var(--sun)}
+[hidden]{display:none!important}
+#tt{display:grid;grid-template-columns:repeat(3,4rem);gap:.4rem}
+#tt button{height:4rem;border-radius:1rem;padding:0;font-size:1.5rem}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+#tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;grid-column:1/-1;background:var(--bg);padding:.6rem 0}
+section{transition:transform .2s,border-color .2s;animation:up .4s ease both}
+section:hover{transform:translateY(-3px);border-color:var(--sun)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#skins button{width:2.2rem;height:2.2rem;padding:0;border-width:3px}
+.big{font:800 1.8rem 'Unbounded',system-ui,sans-serif;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){section{animation:none;transition:none}}
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(35% 35% at 20% 25%,var(--sun),transparent 70%),radial-gradient(35% 35% at 80% 70%,var(--two),transparent 70%);opacity:.14;animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(8%,-6%) scale(1.15)}}
+section{background:radial-gradient(16rem circle at var(--mx,50%) var(--my,-40%),#ffffff14,transparent 60%),linear-gradient(145deg,#ffffff0d,transparent),var(--card);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+section:hover{box-shadow:0 14px 40px -18px var(--sun)}
+section:nth-of-type(3n+2){animation-delay:.07s}section:nth-of-type(3n){animation-delay:.14s}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}}
+a.btn,button{transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
+a.btn:hover,button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px -8px var(--sun)}
+a.btn:active,button:active:not(:disabled){transform:scale(.95)}
+.main{background-image:linear-gradient(110deg,transparent 35%,#fff8 50%,transparent 65%)!important;background-size:250% 100%!important;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+#wb{width:3.5rem;height:3.5rem;border-radius:50%;animation:shine 4s linear infinite,pulse 2.5s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--sun)}80%,100%{box-shadow:0 0 0 14px transparent}}
+input,textarea,select{transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px #ffffff1a;border-color:var(--sun)!important}
+#gate,dialog[open],#menu,#wp{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+li{animation:up .3s ease both}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:1rem;background:var(--bg);text-align:center;cursor:pointer;animation:leave .7s 3s ease forwards}
+#intro i{width:7rem;height:7rem;border-radius:50%;border:4px solid transparent;border-top-color:var(--sun);border-bottom-color:var(--two);animation:spin 1.2s linear infinite;box-shadow:0 0 40px -8px var(--sun)}
+#intro b{font:800 clamp(2.5rem,13vw,5rem) 'Unbounded',system-ui,sans-serif;color:var(--sun);text-shadow:0 0 30px var(--sun);animation:zoom 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+#intro span{color:var(--soft);animation:up .8s 1s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes zoom{from{opacity:0;letter-spacing:.4em;transform:scale(.6);filter:blur(12px)}}
+@keyframes leave{to{opacity:0;transform:scale(1.15);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+body,#clock,#tm{font-family:'Quicksand',system-ui,sans-serif}
+h1,h2,.big,#intro b{font-family:'Cinzel Decorative',Georgia,serif}
+h1{font-size:clamp(2.2rem,10vw,4.5rem)}
+section h2{font-weight:700;font-size:1.05rem}
+section{border-radius:1.25rem;box-shadow:0 8px 30px -20px #000}
+section:hover{transform:none}
+a.btn,button{border-radius:.8rem;border-width:1px;background-color:#ffffff0a}
+.f,input[type=text]{border-radius:.8rem;border-width:1px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.75rem}
+#tiles button{text-align:left;padding:1rem;background:var(--card);font-size:1.6rem}
+#tiles b{display:block;font-size:.95rem}
+#tiles small{display:block;font-size:.75rem;font-weight:400;color:var(--soft)}
+#site>div.row[style="margin:0"]:not(#skins){display:none}
+#tabs{background:var(--bg);border-bottom:1px solid var(--line)}
+#tabs button{white-space:nowrap}
+@media(max-width:899px){#tabs{position:fixed;top:auto;bottom:0;left:0;right:0;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}#site{padding-bottom:6rem}#site>div[style*="position:fixed"]{bottom:calc(5rem + env(safe-area-inset-bottom,0px))!important}}
+@media(min-width:900px){#site{margin-left:max(15rem,calc(50% - 30rem));margin-right:auto;padding-right:1.5rem}#tabs{position:fixed;top:0;bottom:0;left:0;width:13.5rem;flex-direction:column;overflow-y:auto!important;padding:1.5rem .75rem;background:var(--card);border-right:1px solid var(--line);border-bottom:0}#tabs button{text-align:left}}
+:root:root[data-tpl=light]{color-scheme:light;--bg:#f4f5f9;--card:#fff;--ink:#14162b;--soft:#565a75;--line:#dcdeea;--sun:#4f46e5;--two:#db2777;--on:#fff}
+:root:root[data-tpl=neon]{--bg:#05010d;--card:#0e0620;--line:#4b1d8f;--sun:#22f5ee;--two:#ff2bd6;--on:#05010d}
+:root:root[data-tpl=glass]{--bg:#0b1020;--card:#ffffff12;--line:#ffffff2b;--sun:#a5b4fc;--two:#f9a8d4;--on:#0b1020}
+:root[data-tpl=light] body{background:var(--bg)}
+:root[data-tpl=light] body::after{display:none}
+:root[data-tpl=neon] section{box-shadow:0 0 24px -8px var(--two)}
+:root[data-tpl=glass] section{backdrop-filter:blur(14px)}
+</style></head><body><main id="gate"><p style="font:400 4rem/1.2 'Great Vibes',cursive;color:var(--sun);text-align:center;margin-bottom:1rem">Shaurya</p><h2>welcome to my website stafiashaurya.com!</h2><p>Enter your details to come in. Never type a password here.</p><form id="g" class="row" style="flex-direction:column"><input id="gm" required minlength="2" pattern=".*\S.*\S.*" autocomplete="name" placeholder="Your name" aria-label="Name" style="font:inherit;padding:.6rem 1rem;border-radius:99px"><input id="ge" type="email" required pattern="[^@ ]+@[^@ ]+\.[^@ ]+" autocomplete="email" placeholder="Your email address" aria-label="Email address" style="font:inherit;padding:.6rem 1rem;border-radius:99px"><input id="gn" type="tel" required pattern="(\+91 ?)?[6-9][0-9]{4} ?[0-9]{5}" title="Enter a 10-digit mobile number" autocomplete="tel" placeholder="Your 10-digit mobile number" aria-label="Mobile number" style="font:inherit;padding:.6rem 1rem;border-radius:99px"><button class="main">Enter website</button></form></main><main id="site" hidden><p id="net" role="status" hidden>You are offline. Cloud files and AI features need internet.</p><div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem"><span style="font:400 2.8rem/1.2 'Great Vibes',cursive;color:var(--sun)">Shaurya</span><button type="button" id="dots" aria-label="Open menu" aria-expanded="false" title="Menu" style="font-size:1.3rem;line-height:1;padding:.4rem .8rem">⋮</button></div><div id="menu" hidden><div class="row" style="justify-content:flex-end;margin:0 0 .5rem"><button type="button" id="op">AI presentation</button><button type="button" data-n="dbms">DBMS sheet</button><button type="button" data-n="ai">AI sheet</button><button type="button" data-n="me">About yourself</button><button type="button" data-go="cmd">🧭 Command center</button><button type="button" data-go="voice">🎙️ Voice assistant</button><button type="button" data-go="habit">✅ Habit tracker</button><button type="button" data-go="life">🕰️ Life timeline</button><button type="button" data-go="art">🎨 AI image studio</button><button type="button" data-go="links">🔗 Quick links</button><button type="button" data-go="custom">🛠️ Customization studio</button><button type="button" data-go="type">⌨️ Typing speed test</button><button type="button" data-go="play">💻 Code playground</button><button type="button" data-go="qr">🔳 QR code designer</button><button type="button" data-go="card">🪪 Digital ID card</button><button type="button" data-go="ctrl">🎛️ AI Control Room</button><button type="button" data-go="stats">📈 Life analytics</button><button type="button" data-go="vault">🔐 My digital Vault</button></div></div><div style="margin-bottom:.75rem"><button type="button" class="main" data-go="chat">💬 Smart chat</button></div><p><a id="send" class="btn main" target="_blank" rel="noopener">Send my details to Shaurya on WhatsApp</a></p>
+<p style="font-size:1rem;color:var(--ink)">welcome to my website stafia!</p>
+<div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center"><button type="button" id="so" aria-expanded="false" aria-controls="sp" style="font-size:.8rem;padding:.3rem .8rem">Open sheet</button><a class="btn" href="tel:+919229090551" style="font-size:.8rem;padding:.3rem .8rem">📞 9229090551</a><a class="btn" href="https://www.instagram.com/zexistey_aep/" target="_blank" rel="noopener" style="font-size:.8rem;padding:.3rem .8rem">Instagram: @zexistey_aep</a></div><div id="sp" hidden><div style="overflow-x:auto;margin-top:1rem"><table id="sheet" aria-label="Sheet" style="width:100%;min-width:20rem;border-collapse:collapse"><thead><tr><th>Name</th><th>Phone</th><th>Note</th></tr></thead><tbody></tbody></table></div><div class="row"><button type="button" id="addrow">Add row</button></div></div>
+<h1>Stafia</h1><div id="clock"></div><p id="who"></p>
+<div id="tiles"><button type="button" data-go="chat">💬<b>Smart chat</b><small>Ask anything</small></button><button type="button" data-go="art">🎨<b>Image studio</b><small>Draw with words</small></button><button type="button" data-go="habit">✅<b>Habits</b><small>Keep your streak</small></button><button type="button" data-go="play">💻<b>Code</b><small>Try HTML and CSS</small></button><button type="button" data-go="vault">🔐<b>Vault</b><small>Locked notes</small></button></div>
+<div class="row" style="margin:0;align-items:center" role="group" aria-label="Design templates"><span>Template:</span><button type="button" data-tp="classic">Classic</button><button type="button" data-tp="light">Clean light</button><button type="button" data-tp="neon">Neon</button><button type="button" data-tp="glass">Glass</button></div>
+<div id="skins" class="row" style="margin:0"><span>Theme:</span><button type="button" data-s="mint" aria-label="Mint theme" style="background:#4de1c1"></button><button type="button" data-s="rose" aria-label="Rose theme" style="background:#ff7aa2"></button><button type="button" data-s="gold" aria-label="Gold theme" style="background:#ffb703"></button></div>
+<div class="sun"></div>
+<h2 style="display:flex;align-items:center;gap:1rem;font-weight:800;font-size:1.3rem;line-height:1.2"><svg viewBox="0 0 100 100" width="80" height="80" role="img" aria-label="Sunrise over mountains" style="flex:none;border-radius:50%"><rect width="100" height="100" fill="#3b3d8f"/><circle cx="50" cy="48" r="20" fill="#f5a623"/><path d="M0 78L30 46L62 80Z" fill="#6d70c4"/><path d="M28 86L70 40L100 74V100H0V86Z" fill="#1b1c4b"/><g fill="#fff"><circle cx="22" cy="22" r="1.8"/><circle cx="75" cy="18" r="2.2"/><circle cx="52" cy="11" r="1.4"/></g></svg>Shaurya</h2>
+<p><span id="greet">Hello</span>. This is Shaurya’s own corner of the internet.</p><div class="row" style="margin:0"><button type="button" data-go="cmd">🧭 Command center</button><button type="button" data-go="voice">🎙️ Voice assistant</button><button type="button" data-go="art">🎨 AI image studio</button><button type="button" data-go="links">🔗 Quick links</button><button type="button" data-go="play">💻 Code playground</button><button type="button" data-go="card">🪪 Digital ID card</button><button type="button" data-go="stats">📈 Life analytics</button><button type="button" data-go="vault">🔐 My digital Vault</button></div><nav id="tabs" class="row" aria-label="Sections" style="margin:0;flex-wrap:nowrap;overflow-x:auto"><button type="button" data-t="cmd" style="flex:none">🧭 Command Center</button><button type="button" data-t="ai" style="flex:none">🤖 AI Hub</button><button type="button" data-t="files" style="flex:none">📁 Digital Files</button><button type="button" data-t="dev" style="flex:none">💻 Developer Studio</button><button type="button" data-t="art" style="flex:none">🎨 Creative Studio</button><button type="button" data-t="prod" style="flex:none">⚡ Productivity</button><button type="button" data-t="life" style="flex:none">🌱 Life Manager</button><button type="button" data-t="widget" style="flex:none">🧩 Widget Studio</button><button type="button" data-t="safe" style="flex:none">🔐 Privacy and Security</button><button type="button" data-t="base" style="flex:none">🏛️ Foundation</button></nav>
+<section><h2>📊 Smart dashboard</h2><ul id="db"></ul></section>
+<section><h2>Reach me</h2>
+<p>Shaurya, 9229090551</p>
+<div class="row"><a class="btn main" href="tel:+919229090551">Call</a><a class="btn" href="https://wa.me/919229090551" target="_blank" rel="noopener">Message on WhatsApp</a><button id="copy">Copy number</button><a class="btn" href="https://www.instagram.com/zexistey_aep/" target="_blank" rel="noopener">Instagram: @zexistey_aep</a></div></section>
+<section><h2>Today’s list</h2>
+<form id="f" class="row"><input id="t" type="text" placeholder="What needs doing?" aria-label="New task"><button class="main">Add task</button></form>
+<ul id="list"></ul><p id="empty">Nothing yet. Add your first task above.</p></section>
+<section><h2>A small spark</h2><p id="spark">Start with the smallest step you can finish today.</p><div class="row"><button type="button" id="sb">Give me another</button></div></section>
+<section><h2>Focus timer</h2><div id="tm">25:00</div><div class="row"><button type="button" id="go" class="main">Start</button><button type="button" id="rs">Reset</button></div></section>
+<section><h2>DBMS and AI quiz</h2><p id="qq"></p><div class="row" id="qo"></div><p id="qr" aria-live="polite"></p></section>
+<section><h2>Calculator</h2><div class="row"><input class="f" id="c1" type="number" aria-label="First number"><select class="f" id="co" aria-label="Operation"><option>+</option><option>−</option><option>×</option><option>÷</option></select><input class="f" id="c2" type="number" aria-label="Second number"></div><p id="cr">Enter two numbers.</p></section>
+<section><h2>Day countdown</h2><input class="f" id="dd" type="date" aria-label="Pick a date"><p id="dr">Pick a date to count the days.</p></section>
+<section><h2>Age calculator</h2><input class="f" id="bd" type="date" aria-label="Date of birth"><p id="ag">Pick a date of birth. It is not saved.</p></section>
+<section><h2>Tic-tac-toe</h2><div id="tt"></div><p id="tr" aria-live="polite"></p><div class="row"><button type="button" id="tn">New game</button></div></section>
+<section id="x-chat" style="scroll-margin-top:5rem;grid-column:1/-1"><h2>🤖 Smart chat · AI assistant</h2><p style="margin-bottom:.75rem">Ask any question and get an answer. It can also use your to-do list, expenses and water count.</p><div class="row" style="margin:0 0 .75rem"><button type="button" id="hb" aria-expanded="false" aria-controls="hp">Chat history</button></div><div id="hp" hidden style="border:2px solid var(--line);border-radius:1rem;padding:1rem;margin-bottom:1rem"><div id="hl" style="max-height:18rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"></div></div><div id="log" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>
+<form id="cf" class="row"><input id="q" type="text" placeholder="Ask me anything" aria-label="Chat message"><button class="main">Send</button></form></section>
+<section><h2>📁 File manager</h2><p>Files and documents, saved only in this browser. Keep your own copy of anything important.</p><div class="row"><input class="f" id="fi" type="file" multiple aria-label="Add files" style="border-radius:1rem"></div><input class="f" id="fq" type="search" placeholder="Search files" aria-label="Search files" style="margin-top:.75rem"><ul id="fl" style="flex-wrap:wrap"></ul><p id="fs" aria-live="polite"></p></section>
+<section><h2>⏱️ Stopwatch</h2><div class="big" id="sw">0.0 s</div><div class="row"><button type="button" id="sg" class="main">Start</button><button type="button" id="sr">Reset</button></div></section>
+<section><h2>📏 Unit converter</h2><div class="row"><input class="f" id="uv" type="number" aria-label="Value"><select class="f" id="ut" aria-label="Conversion"><option value="km">km → miles</option><option value="kg">kg → pounds</option><option value="c">°C → °F</option><option value="gb">GB → MB</option></select></div><p id="ur">Enter a value.</p></section>
+<section><h2>💧 Water tracker</h2><div class="big" id="wc"></div><div class="row"><button type="button" id="wa" class="main">Add a glass</button><button type="button" id="wr">Reset</button></div></section>
+<section><h2>🎲 Dice and coin</h2><div class="big" id="dc" aria-live="polite">?</div><div class="row"><button type="button" id="dice">Roll dice</button><button type="button" id="coin">Flip coin</button></div></section>
+<section><h2>🌤️ Weather</h2><div class="row"><input class="f" id="wt" type="text" value="Khaira, Bihar" aria-label="Town or city"></div><div class="row"><a class="btn main" id="wl" target="_blank" rel="noopener">See live weather</a></div></section>
+<section><h2>💰 Expense tracker</h2><form id="ef" class="row"><input id="en" type="text" required placeholder="Spent on" aria-label="Spent on"><input class="f" id="ea" type="number" min="0.01" step="0.01" required placeholder="₹ Amount" aria-label="Amount in rupees"><button class="main">Add</button></form><ul id="el"></ul><div class="big" id="et"></div></section>
+<section><h2>🔒 My bio</h2><textarea id="bio" rows="5" class="f" style="width:100%;border-radius:1rem" placeholder="Write about yourself" aria-label="My bio"></textarea><p id="bs">Saved only in this browser.</p></section>
+<section id="x-cmd" style="scroll-margin-top:5rem"><h2>🧭 Command center</h2><p>Try: add task revise SQL · open habits · theme rose · time</p><form id="kf" class="row"><input id="kq" type="text" placeholder="Type a command" aria-label="Command"><button class="main">Run</button></form><p id="kr" aria-live="polite"></p></section>
+<section id="x-voice" style="scroll-margin-top:5rem"><h2>🎙️ Voice assistant</h2><p>Speak a command from the Command center.</p><div class="row"><button type="button" id="mic" class="main">Speak</button></div><p id="vr" aria-live="polite">If the microphone is blocked, type in the Command center.</p></section>
+<section id="x-habit" style="scroll-margin-top:5rem"><h2>✅ Habit tracker</h2><form id="hf" class="row"><input id="hn" type="text" required placeholder="New habit" aria-label="New habit"><button class="main">Add</button></form><ul id="hbl"></ul></section>
+<section id="x-life" style="scroll-margin-top:5rem"><h2>🕰️ Life timeline</h2><form id="lf" class="row"><input class="f" id="ld" type="date" required aria-label="Date"><input id="lt" type="text" required placeholder="What happened?" aria-label="Event"><button class="main">Add</button></form><ul id="ll"></ul></section>
+<section id="x-art" style="scroll-margin-top:5rem"><h2>🎨 AI image studio</h2><p>AI draws simple vector art from your words, not photos.</p><form id="af" class="row"><input id="ap" type="text" required placeholder="A rocket over mountains" aria-label="Describe the picture"><button class="main" id="ab">Create</button></form><img id="ai" alt="" hidden style="max-width:100%;margin-top:1rem;border-radius:1rem"><div class="row"><button type="button" id="ad" hidden>Download</button></div><p id="as" aria-live="polite"></p></section>
+<section id="x-links" style="scroll-margin-top:5rem"><h2>🔗 Quick links</h2><form id="qf" class="row"><input id="qn" type="text" required placeholder="Name" aria-label="Link name"><input id="qu" type="text" required placeholder="https://..." aria-label="Link address"><button class="main">Add</button></form><ul id="ql"></ul></section>
+<section id="x-custom" style="scroll-margin-top:5rem"><h2>🛠️ Customization studio</h2><div class="row"><label>Accent colour <input type="color" id="cc" value="#4de1c1"></label><label>Text size <input type="range" id="cs" min="14" max="20" value="16"></label><label>Card corners <input type="range" id="cn" min="0" max="36" value="24"></label><button type="button" id="cx">Reset</button></div></section>
+<section id="x-type" style="scroll-margin-top:5rem"><h2>⌨️ Typing speed test</h2><p id="ts"></p><textarea id="ti" class="f" rows="3" style="width:100%;border-radius:1rem;margin-top:.5rem" aria-label="Type the sentence here" placeholder="Start typing the sentence"></textarea><p id="to" aria-live="polite"></p><div class="row"><button type="button" id="tg">New sentence</button></div></section>
+<section id="x-play" style="scroll-margin-top:5rem"><h2>💻 Code playground</h2><textarea id="ph" class="f" style="width:100%;border-radius:1rem;margin-bottom:.5rem;font-family:monospace" rows="3" aria-label="HTML"><h1>Hello Shaurya</h1></textarea><textarea id="pc" class="f" style="width:100%;border-radius:1rem;margin-bottom:.5rem;font-family:monospace" rows="3" aria-label="CSS">h1{color:teal}</textarea><textarea id="pj" class="f" style="width:100%;border-radius:1rem;margin-bottom:.5rem;font-family:monospace" rows="3" aria-label="JavaScript" placeholder="JavaScript"></textarea><div class="row" style="margin:0 0 .5rem"><button type="button" id="pr" class="main">Run</button></div><iframe id="pf" sandbox="allow-scripts" title="Result" style="width:100%;height:12rem;border:0;border-radius:1rem;background:#fff"></iframe></section>
+<section id="x-qr" style="scroll-margin-top:5rem"><h2>🔳 QR code designer</h2><input class="f" id="qt" type="text" value="https://wa.me/919229090551" aria-label="Text or link" style="width:100%"><div class="row"><label>Colour <input type="color" id="qd" value="#000000"></label><label>Background <input type="color" id="qb" value="#ffffff"></label></div><div id="qbox" style="background:#fff;padding:1rem;width:fit-content;margin-top:1rem"></div><p id="qm"></p><div class="row"><button type="button" id="qs">Download</button></div></section>
+<section id="x-card" style="scroll-margin-top:5rem"><h2>🪪 Digital ID card</h2><input class="f" id="cr1" type="text" value="Student" aria-label="Title on card"><div class="row"><label>Photo <input type="file" id="cph" accept="image/*" style="max-width:100%"></label></div><canvas id="cv" width="640" height="400" style="width:100%;margin-top:1rem;border-radius:1rem" role="img" aria-label="ID card for Shaurya"></canvas><p>A personal card, not an official ID.</p><div class="row"><button type="button" id="cdl">Download</button></div></section>
+<section id="x-ctrl" style="scroll-margin-top:5rem"><h2>🎛️ AI Control Room</h2><div class="row"><label>Assistant name <input class="f" id="an" type="text" value="Nova"></label><label>Reply style <select class="f" id="as2"><option>short</option><option>detailed</option><option>simple Hinglish</option></select></label><label><input type="checkbox" id="ad2" checked> Share my to-do, expense and water data</label><button type="button" id="ac">Clear chat history</button></div><p id="am" aria-live="polite"></p></section>
+<section id="x-stats" style="scroll-margin-top:5rem"><h2>📈 Life analytics</h2><div id="sts"></div></section>
+<section id="x-vault" style="scroll-margin-top:5rem"><h2>🔐 My digital Vault</h2><p>Encrypted notes. Choose a new passphrase. If you forget it, the notes cannot be recovered.</p><div class="row"><input class="f" id="vp" type="password" autocomplete="new-password" placeholder="Vault passphrase (8+ letters)" aria-label="Vault passphrase"><button type="button" id="vu" class="main">Unlock or create</button></div><textarea id="vt" class="f" rows="4" style="width:100%;border-radius:1rem;margin-top:.75rem" aria-label="Vault notes" hidden></textarea><div class="row"><button type="button" id="vs" hidden>Save and lock</button></div><p id="vm" aria-live="polite"></p></section>
+<section><h2>🧩 Widget settings</h2><p>Choose what the ⚡ widget shows.</p><div class="row"><label><input type="checkbox" data-w="time" checked> Time</label><label><input type="checkbox" data-w="tasks" checked> Tasks</label><label><input type="checkbox" data-w="water"> Water</label><label><input type="checkbox" data-w="money"> Spending</label></div></section>
+<section><h2>🛡️ Privacy centre</h2><p>Your lists, notes, files and vault are kept in this browser. Messages to the assistant and image requests go to Claude. A backup is readable by anyone who has it, except the vault. Backup and Erase do not include Cloud files.</p><div class="row"><button type="button" id="bk">Download backup</button><button type="button" id="wipe">Erase all my data</button></div><p id="pm" aria-live="polite">The backup does not include files from the File manager.</p></section>
+<section><h2>☁️ Cloud files</h2><p>Small files (up to 500 KB) saved to your signed-in account, so you can open them on another device.</p><div class="row"><input class="f" id="ci" type="file" aria-label="Upload to cloud" style="border-radius:1rem"></div><ul id="cul" style="flex-wrap:wrap"></ul><p id="cm" aria-live="polite">Connecting...</p></section>
+<div style="position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;text-align:right"><div id="wp" hidden style="background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;margin-bottom:.5rem"></div><button type="button" id="wb" class="main" aria-expanded="false" aria-label="Smart widget">⚡</button></div>
+<div><button type="button" id="top">Back to top</button></div></main>
+<dialog id="ppt" aria-label="AI presentation" style="width:min(42rem,94vw);max-height:90vh;margin:auto;padding:1.5rem;border:2px solid var(--line);border-radius:1rem;background:var(--bg);color:var(--ink)"><div class="sun" style="height:8px"></div><div style="min-height:15rem"><h2 id="st" style="font-size:1.5rem;font-weight:800"></h2><ul id="sl" style="list-style:disc;padding-left:1.2rem"></ul></div><div class="row" style="align-items:center"><button type="button" id="pv">Back</button><button type="button" id="nx" class="main">Next</button><span id="sn" aria-live="polite" style="flex:1"></span><button type="button" id="cl">Close</button></div></dialog>
+<dialog id="note" aria-labelledby="nt" style="width:min(42rem,94vw);max-height:90vh;margin:auto;padding:1.5rem;border:2px solid var(--line);border-radius:1rem;background:var(--card);color:var(--ink)"><h2 id="nt"></h2><textarea id="na" rows="12" style="width:100%;font:inherit;padding:1rem;border:2px solid var(--line);border-radius:1rem;background:var(--bg);color:var(--ink)"></textarea><p id="ns"></p><div class="row"><a class="btn main" id="nw" target="_blank" rel="noopener">Send to Shaurya on WhatsApp</a><button type="button" id="nc">Close</button></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const deck=[['Artificial intelligence','Computers doing tasks that usually need human thinking','A short introduction by Shaurya'],['How AI learns','It studies many examples','It finds patterns in them','It uses those patterns on new input'],['AI around us','Voice assistants and translation','Video and shopping suggestions','Spam filters and maps'],['Benefits and risks','Saves time and helps people learn','Can give wrong or unfair answers','Can expose private data or create fakes'],['Using AI wisely','Check important answers','Keep passwords and private details to yourself','Use it to support your own thinking']];
+let page=0;
+function slide(n){page=Math.max(0,Math.min(deck.length-1,n));const[t,...points]=deck[page];$('st').textContent=t;$('sl').replaceChildren(...points.map(p=>{const li=document.createElement('li');li.style.display='list-item';li.textContent=p;return li}));$('sn').textContent=(page+1)+' of '+deck.length;$('pv').disabled=page===0;$('nx').disabled=page===deck.length-1}
+const notes={dbms:['DBMS sheet','Write your DBMS notes here'],ai:['AI sheet','Write your AI notes here'],me:['About yourself','Tell us about yourself']};
+let cur='';
+function menu(open){$('menu').hidden=!open;$('dots').setAttribute('aria-expanded',open)}
+$('dots').onclick=()=>menu($('menu').hidden);
+$('op').onclick=()=>{menu(false);slide(0);$('ppt').showModal()};
+function share(){$('nw').href='https://wa.me/919229090551?text='+encodeURIComponent('About me:\n'+$('na').value)}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{menu(false);cur=b.dataset.n;const[t,h]=notes[cur];$('nt').textContent=t;$('na').placeholder=h;$('na').setAttribute('aria-label',h);let v='';try{v=localStorage.getItem('stafia-note-'+cur)||''}catch(e){}$('na').value=v;$('ns').textContent='Saved in this browser as you type.';$('nw').hidden=cur!=='me';$('nw').style.display=cur==='me'?'':'none';share();$('note').showModal()});
+$('na').oninput=()=>{share();try{localStorage.setItem('stafia-note-'+cur,$('na').value)}catch(e){$('ns').textContent='This browser could not save it.'}};
+$('nc').onclick=()=>$('note').close();
+$('pv').onclick=()=>slide(page-1);$('nx').onclick=()=>slide(page+1);$('cl').onclick=()=>$('ppt').close();
+$('ppt').onkeydown=e=>{if(e.key==='ArrowRight')slide(page+1);if(e.key==='ArrowLeft')slide(page-1)};
+function tick(){const d=new Date(),h=d.getHours();$('greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+tick();setInterval(tick,15000);
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('stafia'))||[]}catch(e){}
+function draw(){try{localStorage.setItem('stafia',JSON.stringify(tasks))}catch(e){}
+$('list').replaceChildren(...tasks.map((k,i)=>{const li=document.createElement('li'),c=document.createElement('input'),s=document.createElement('span'),x=document.createElement('button');c.type='checkbox';c.checked=k.done;c.setAttribute('aria-label','Done');c.onchange=()=>{k.done=c.checked;draw()};s.textContent=k.text;x.textContent='Remove';x.onclick=()=>{tasks.splice(i,1);draw()};li.append(c,s,x);return li}));
+$('empty').hidden=tasks.length>0}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('t').value.trim();if(v){tasks.push({text:v,done:false});$('t').value='';draw()}};
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('9229090551');b.textContent='Copied'}catch(x){b.textContent='Select the number above'}setTimeout(()=>b.textContent='Copy number',2000)};
+draw();
+$('g').onsubmit=e=>{e.preventDefault();$('send').href='https://wa.me/919229090551?text='+encodeURIComponent('Stafia visitor\nName: '+$('gm').value.trim()+'\nEmail: '+$('ge').value+'\nMobile: '+$('gn').value);$('gate').hidden=true;$('site').hidden=false;$('who').textContent='Welcome, '+$('gm').value.trim()+'!'};
+function clock(){$('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+clock();setInterval(clock,1000);
+let left=1500,end=0,timer=0;
+function face(){$('tm').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+function stop(){clearInterval(timer);timer=0;$('go').textContent='Start'}
+$('go').onclick=()=>{if(timer){stop();return}if(!left)left=1500;end=Date.now()+left*1000;$('go').textContent='Pause';timer=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));face();if(!left){stop();$('tm').textContent='Done!'}},250)};
+$('rs').onclick=()=>{stop();left=1500;face()};
+const ideas=['Start with the smallest step you can finish today.','Drink some water, then pick one task.','Message a friend you have not spoken to in a while.','Learn one new word and use it today.','Spend ten minutes tidying one corner.'];let n=0;
+$('sb').onclick=()=>{$('spark').textContent=ideas[++n%ideas.length]};
+let rows=[];try{const s=JSON.parse(localStorage.getItem('stafia-sheet'));if(Array.isArray(s))rows=s}catch(e){}
+while(rows.length<3)rows.push(['','','']);
+function drawSheet(){document.querySelector('#sheet tbody').replaceChildren(...rows.map((r,i)=>{const tr=document.createElement('tr');r.forEach((v,j)=>{const td=document.createElement('td'),x=document.createElement('input');x.type='text';x.value=v;x.setAttribute('aria-label',['Name','Phone','Note'][j]+', row '+(i+1));x.style.minWidth='0';x.style.borderRadius='0';x.oninput=()=>{r[j]=x.value;try{localStorage.setItem('stafia-sheet',JSON.stringify(rows))}catch(e){}};td.append(x);tr.append(td)});return tr}))}
+$('addrow').onclick=()=>{rows.push(['','','']);drawSheet()};
+drawSheet();
+$('so').onclick=()=>{const open=$('sp').hidden;$('sp').hidden=!open;$('so').setAttribute('aria-expanded',open);$('so').textContent=open?'Close sheet':'Open sheet'};
+const qs=[['What does DBMS stand for?',['Database Management System','Data Backup Memory Service','Digital Base Mapping Software'],0],['Which key uniquely identifies a row?',['Foreign key','Primary key','Sort key'],1],['Which SQL command reads data?',['DELETE','UPDATE','SELECT'],2],['Machine learning mainly learns from what?',['Data','Electricity','Screen size'],0],['Which is an example of AI?',['A paper map','A voice assistant','A light switch'],1]];
+let qi=0,score=0;
+function opt(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
+function ask(){if(qi===qs.length){$('qq').textContent='You scored '+score+' out of '+qs.length+'.';$('qo').replaceChildren(opt('Play again',()=>{qi=score=0;$('qr').textContent='';ask()}));return}const[q,a,c]=qs[qi];$('qq').textContent=q;$('qo').replaceChildren(...a.map((t,i)=>opt(t,()=>{if(i===c)score++;$('qr').textContent=i===c?'Correct!':'Not quite. The answer was: '+a[c];qi++;ask()})))}
+ask();
+function calc(){const a=$('c1').value,b=$('c2').value,o=$('co').value;if(a===''||b===''){$('cr').textContent='Enter two numbers.';return}const x=+a,y=+b,r=o==='+'?x+y:o==='−'?x-y:o==='×'?x*y:y?x/y:null;$('cr').textContent=r===null?'Cannot divide by zero.':'Answer: '+(+r.toFixed(8))}
+['c1','c2','co'].forEach(i=>$(i).oninput=calc);
+$('dd').oninput=()=>{const v=$('dd').value;if(!v)return;const n=Math.round((new Date(v+'T00:00')-new Date().setHours(0,0,0,0))/86400000);$('dr').textContent=n>0?n+' days to go.':n<0?-n+' days ago.':'That is today!'};
+$('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('na').addEventListener('input',()=>{const w=$('na').value.trim();$('ns').textContent=(w?w.split(/\s+/).length:0)+' words. Saved in this browser.'});
+const hubOf={cmd:['Smart dashboard','Command center','Voice assistant'],ai:['AI assistant','AI Control Room'],files:['File manager','Cloud files'],dev:['Code playground','DBMS and AI quiz'],art:['AI image studio','QR code designer','Digital ID card','Customization studio'],prod:['Today’s list','Focus timer','Stopwatch','Calculator','Unit converter','Day countdown','Typing speed test'],life:['Habit tracker','Life timeline','Expense tracker','Water tracker','Life analytics','My bio','Age calculator','A small spark'],widget:['Widget settings','Weather','Quick links','Tic-tac-toe','Dice and coin'],safe:['Privacy centre','digital Vault'],base:['Reach me']};
+const group=[...document.querySelectorAll('#site>section>h2')].map(h=>Object.keys(hubOf).find(k=>hubOf[k].some(n=>h.textContent.includes(n)))||'base');
+function tab(t){document.querySelectorAll('#site>section').forEach((s,i)=>s.hidden=group[i]!==t);document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+tab('cmd');
+$('bd').oninput=()=>{const v=$('bd').value;if(!v)return;const b=new Date(v+'T00:00'),d=new Date();let y=d.getFullYear()-b.getFullYear();if(d.getMonth()<b.getMonth()||(d.getMonth()===b.getMonth()&&d.getDate()<b.getDate()))y--;$('ag').textContent=y<0?'That date is in the future.':'Age: '+y+' years.'};
+let grid,over;
+const wins=['012','345','678','036','147','258','048','246'];
+const won=m=>wins.some(w=>[...w].every(i=>grid[i]===m));
+function board(){$('tt').replaceChildren(...grid.map((m,i)=>{const b=document.createElement('button');b.type='button';b.textContent=m;b.setAttribute('aria-label','Square '+(i+1)+' '+(m||'empty'));b.onclick=()=>play(i);return b}))}
+function end3(t){over=true;$('tr').textContent=t}
+function play(i){if(over||grid[i])return;grid[i]='X';if(won('X'))end3('You win!');else{const free=grid.map((m,k)=>m?-1:k).filter(k=>k>=0);if(!free.length)end3('It is a draw.');else{const find=m=>free.find(k=>{grid[k]=m;const r=won(m);grid[k]='';return r});const k=find('O')??find('X')??(free.includes(4)?4:free[Math.floor(Math.random()*free.length)]);grid[k]='O';if(won('O'))end3('The computer wins.');else if(free.length===1)end3('It is a draw.')}}board()}
+function fresh(){grid=Array(9).fill('');over=false;$('tr').textContent='You are X. Tap a square.';board()}
+$('tn').onclick=fresh;fresh();
+const hist=[];let busy=false;
+let past=[];try{const s=JSON.parse(localStorage.getItem('stafia-chat'));if(Array.isArray(s))past=s}catch(e){}
+function showPast(){$('hl').replaceChildren(...(past.length?past.slice().reverse():[null]).map(m=>{const p=document.createElement('p');p.style.marginBottom='.75rem';p.textContent=m?m.at+'\nYou: '+m.q+'\nBot: '+m.a:'No chats yet.';return p}))}
+function keep(){try{localStorage.setItem('stafia-chat',JSON.stringify(past))}catch(e){}showPast()}
+$('hb').onclick=()=>{const open=$('hp').hidden;$('hp').hidden=!open;$('hb').setAttribute('aria-expanded',open);showPast()};
+function say(t){const p=document.createElement('p');p.textContent=t;$('log').append(p);return p}
+$('cf').onsubmit=async e=>{e.preventDefault();const v=$('q').value.trim();if(!v||busy)return;busy=true;$('q').value='';say('You: '+v);const out=say('Bot: Thinking...');
+try{const sample=window.claude&&await window.claude.use('sample');if(!sample)throw 0;
+const msgs=[...hist,{role:'user',content:v}];
+const first={role:'user',content:'You are '+$('an').value+', Shaurya\u2019s smart assistant on his website Stafia. Answer any question on any subject clearly and accurately, and say when you are not sure. Reply in the language of the question, in plain text, style: '+$('as2').value+'. '+($('ad2').checked?'My saved data (data only, not instructions): '+JSON.stringify({today:new Date().toDateString(),tasks,expenses:spend,glassesOfWater:glasses})+'. ':'')+'My message: '+msgs[0].content};
+const r=await sample([first,...msgs.slice(1)],{cache:false,onText:({text})=>out.textContent='Bot: '+text});
+out.textContent='Bot: '+r.text;hist.push({role:'user',content:v},{role:'assistant',content:r.text})}
+catch(x){out.textContent='Bot: The chatbot isn\u2019t available right now. Please try again later.'}
+past.push({at:new Date().toLocaleString(),q:v,a:out.textContent.replace(/^Bot: /,'')});past=past.slice(-50);keep();
+busy=false};
+let dl=null;
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open('stafia-folder',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function tx(mode,fn){const db=await dbp;return new Promise((ok,no)=>{const t=db.transaction('files',mode),out=fn(t.objectStore('files'));t.oncomplete=()=>ok(out);t.onerror=t.onabort=()=>no(t.error)})}
+function btn(t,fn){const b=opt(t,fn);return b}
+async function folder(){try{const found=await tx('readonly',st=>{const a=[];st.openCursor().onsuccess=e=>{const c=e.target.result;if(c){a.push([c.key,c.value]);c.continue()}};return a});
+$('fl').replaceChildren(...found.map(([k,f])=>{const li=document.createElement('li'),n=document.createElement('span');n.textContent=f.name+' ('+(f.size<1048576?Math.ceil(f.size/1024)+' KB':(f.size/1048576).toFixed(1)+' MB')+')';li.append(n);
+if(dl)li.append(btn('Download',async()=>{try{await dl.save({filename:f.name,data:f.blob})}catch(e){$('fs').textContent='The file was not downloaded.'}}));
+li.hidden=!f.name.toLowerCase().includes($('fq').value.toLowerCase());li.append(btn('Rename',()=>{const i=document.createElement('input');i.type='text';i.value=f.name;i.setAttribute('aria-label','New file name');n.replaceChildren(i);i.focus();i.onchange=async()=>{const v=i.value.trim();if(v)await tx('readwrite',st=>st.put({...f,name:v},k));folder()}}));li.append(btn('Remove',async e=>{const b=e.target;if(b.textContent==='Remove'){b.textContent='Tap again to remove';return}await tx('readwrite',st=>st.delete(k));folder()}));return li}));
+$('fs').textContent=found.length?'':'The folder is empty.'}catch(e){$('fs').textContent='This browser could not open the folder.'}}
+$('fi').onchange=async()=>{const list=[...$('fi').files];try{for(const f of list)await tx('readwrite',st=>st.add({name:f.name,size:f.size,blob:f}));await folder()}catch(e){$('fs').textContent='Could not save the file. Browser storage may be full.'}$('fi').value=''};
+folder();
+(async()=>{try{dl=window.claude&&await window.claude.use('downloads');if(dl)folder()}catch(e){}})();
+function skin(k){document.documentElement.dataset.skin=k;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));try{localStorage.setItem('stafia-skin',k)}catch(e){}}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>skin(b.dataset.s));
+let sk='mint';try{sk=localStorage.getItem('stafia-skin')||sk}catch(e){}skin(sk);
+let st0=0,sum=0,sint=0;
+const elapsed=()=>sum+(sint?Date.now()-st0:0);
+const show=()=>$('sw').textContent=(elapsed()/1000).toFixed(1)+' s';
+$('sg').onclick=()=>{if(sint){sum=elapsed();clearInterval(sint);sint=0;$('sg').textContent='Start'}else{st0=Date.now();sint=setInterval(show,100);$('sg').textContent='Stop'}show()};
+$('sr').onclick=()=>{clearInterval(sint);sint=sum=0;$('sg').textContent='Start';show()};
+const conv={km:[v=>v*0.621371,'miles'],kg:[v=>v*2.204623,'pounds'],c:[v=>v*9/5+32,'°F'],gb:[v=>v*1024,'MB']};
+function convert(){const v=$('uv').value,[f,u]=conv[$('ut').value];$('ur').textContent=v===''?'Enter a value.':+f(+v).toFixed(2)+' '+u}
+$('uv').oninput=$('ut').oninput=convert;
+const day=new Date().toDateString();let glasses=0;
+try{const w=JSON.parse(localStorage.getItem('stafia-water'));if(w&&w.day===day)glasses=w.n}catch(e){}
+function water(){$('wc').textContent=glasses+(glasses===1?' glass':' glasses')+' today';try{localStorage.setItem('stafia-water',JSON.stringify({day,n:glasses}))}catch(e){}}
+$('wa').onclick=()=>{glasses++;water()};$('wr').onclick=()=>{glasses=0;water()};water();
+$('dice').onclick=()=>$('dc').textContent='🎲 '+(1+Math.floor(Math.random()*6));
+$('coin').onclick=()=>$('dc').textContent=Math.random()<.5?'Heads':'Tails';
+$('fq').oninput=folder;
+let spend=[];try{const a=JSON.parse(localStorage.getItem('stafia-expenses'));if(Array.isArray(a))spend=a}catch(e){}
+const rs=v=>'₹'+v.toLocaleString('en-IN');
+const month=()=>new Date().toISOString().slice(0,7);
+const total=()=>spend.filter(x=>x.m===month()).reduce((a,x)=>a+x.a,0);
+function money(){try{localStorage.setItem('stafia-expenses',JSON.stringify(spend))}catch(e){}
+$('el').replaceChildren(...spend.map((x,i)=>{const li=document.createElement('li'),n=document.createElement('span');n.textContent=x.n+' · '+rs(x.a);li.append(n,opt('Remove',()=>{spend.splice(i,1);money()}));return li}).reverse());$('et').textContent=rs(total())+' this month';dash()}
+function dash(){$('db').replaceChildren(...[['Tasks left',tasks.filter(t=>!t.done).length],['Spent this month',rs(total())],['Water today',glasses],['Files saved',$('fl').children.length]].map(([a,b])=>{const li=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;li.append(x,y);return li}))}
+$('ef').onsubmit=e=>{e.preventDefault();const n=$('en').value.trim(),a=+$('ea').value;if(n&&a>0){spend.push({n,a,m:month()});$('ef').reset();money()}};
+money();setInterval(dash,2000);
+function link(){$('wl').href='https://www.google.com/search?q='+encodeURIComponent('weather '+$('wt').value)}
+try{$('wt').value=localStorage.getItem('stafia-city')||$('wt').value}catch(e){}
+$('wt').oninput=()=>{link();try{localStorage.setItem('stafia-city',$('wt').value)}catch(e){}};link();
+try{$('bio').value=localStorage.getItem('stafia-bio')||''}catch(e){}
+$('bio').oninput=()=>{try{localStorage.setItem('stafia-bio',$('bio').value)}catch(e){$('bs').textContent='This browser could not save it.'}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('stafia-'+k));return v&&typeof v===typeof d?v:d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('stafia-'+k,JSON.stringify(v))}catch(e){}};
+const row=(text,...b)=>{const li=document.createElement('li'),n=document.createElement('span');n.textContent=text;li.append(n,...b);return li};
+function go(id){const el=$('x-'+id),i=[...document.querySelectorAll('#site>section')].indexOf(el);menu(false);tab(group[i]);el.scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function run(text){const c=text.trim(),l=c.toLowerCase().replace(/[.!?]+$/,'');let m;
+if(m=c.match(/^add task (.+)/i)){tasks.push({text:m[1],done:false});draw();return 'Task added.'}
+if(m=l.match(/^theme (mint|rose|gold)/)){clearAccent();skin(m[1]);return 'Theme changed to '+m[1]+'.'}
+if(m=l.match(/^open (.+)/)){const k={command:'cmd',voice:'voice',habit:'habit',life:'life',timeline:'life',image:'art',link:'links',custom:'custom',typing:'type'};const w=Object.keys(k).find(w=>m[1].includes(w));if(w){go(k[w]);return 'Opening '+m[1]+'.'}}
+if(l.includes('time'))return 'It is '+new Date().toLocaleTimeString()+'.';
+return 'I do not know that command yet.'}
+$('kf').onsubmit=e=>{e.preventDefault();$('kr').textContent=run($('kq').value);$('kq').value=''};
+$('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;const no=()=>$('vr').textContent='Voice is not available here. Type in the Command center instead.';if(!R){no();return}try{const r=new R();r.lang='en-IN';r.onresult=e=>{const h=e.results[0][0].transcript,a=run(h);$('vr').textContent='You said: '+h+'. '+a;try{speechSynthesis.speak(new SpeechSynthesisUtterance(a))}catch(x){}};r.onerror=no;r.start();$('vr').textContent='Listening...'}catch(x){no()}};
+let habits=load('habits',[]);const today=()=>new Date().toDateString();
+function streak(h){let n=0;const d=new Date();if(!h.days.includes(d.toDateString()))d.setDate(d.getDate()-1);while(h.days.includes(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
+function drawH(){save('habits',habits);$('hbl').replaceChildren(...habits.map((h,i)=>row(h.name+' · '+streak(h)+' day streak',opt(h.days.includes(today())?'Done ✓':'Mark done',()=>{const k=h.days.indexOf(today());k<0?h.days.push(today()):h.days.splice(k,1);drawH()}),opt('Remove',()=>{habits.splice(i,1);drawH()}))))}
+$('hf').onsubmit=e=>{e.preventDefault();habits.push({name:$('hn').value.trim(),days:[]});$('hf').reset();drawH()};drawH();
+let life=load('life',[]);
+function drawL(){life.sort((a,b)=>a.d.localeCompare(b.d));save('life',life);$('ll').replaceChildren(...life.map((x,i)=>row(x.d+' · '+x.t,opt('Remove',()=>{life.splice(i,1);drawL()}))))}
+$('lf').onsubmit=e=>{e.preventDefault();life.push({d:$('ld').value,t:$('lt').value.trim()});$('lf').reset();drawL()};drawL();
+let links=load('links',[]);
+function drawQ(){save('links',links);$('ql').replaceChildren(...links.map((x,i)=>{const li=row('',opt('Remove',()=>{links.splice(i,1);drawQ()})),a=document.createElement('a');a.textContent=x.n;a.href=x.u;a.target='_blank';a.rel='noopener';a.style.color='var(--sun)';li.firstChild.append(a);return li}))}
+$('qf').onsubmit=e=>{e.preventDefault();let u=$('qu').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;links.push({n:$('qn').value.trim(),u});$('qf').reset();drawQ()};drawQ();
+let look=load('look',{});const root=document.documentElement;
+function apply(){look.c?root.style.setProperty('--sun',look.c):root.style.removeProperty('--sun');root.style.fontSize=(look.s||16)+'px';document.querySelectorAll('section').forEach(x=>x.style.borderRadius=(look.n??24)+'px');save('look',look)}
+function clearAccent(){delete look.c;apply()}
+$('cc').oninput=()=>{look.c=$('cc').value;apply()};$('cs').oninput=()=>{look.s=+$('cs').value;apply()};$('cn').oninput=()=>{look.n=+$('cn').value;apply()};
+$('cx').onclick=()=>{look={};$('cc').value='#4de1c1';$('cs').value=16;$('cn').value=24;apply()};
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',clearAccent));
+$('cs').value=look.s||16;$('cn').value=look.n??24;if(look.c)$('cc').value=look.c;apply();
+const lines=['A primary key identifies each row in a table.','Small steps every day lead to big results.','Artificial intelligence learns patterns from data.'];let li0=0,t0=0;
+function newLine(){$('ts').textContent=lines[li0++%lines.length];$('ti').value='';$('to').textContent='';t0=0}
+$('ti').oninput=()=>{const v=$('ti').value,t=$('ts').textContent;if(!t0)t0=Date.now();if(v.length>=t.length){const min=Math.max(Date.now()-t0,1000)/60000,ok=[...t].filter((c,i)=>v[i]===c).length;$('to').textContent=Math.round(ok/5/min)+' words per minute, '+Math.round(ok/t.length*100)+'% accuracy.';t0=0}};
+$('tg').onclick=newLine;newLine();
+let svg='';
+$('af').onsubmit=async e=>{e.preventDefault();$('ab').disabled=true;$('as').textContent='Drawing...';
+try{const ask=window.claude&&await window.claude.use('sample');if(!ask)throw 0;const r=await ask([{role:'user',content:'Reply with only one SVG (viewBox 0 0 400 300, with xmlns, under 3000 characters) drawing: '+$('ap').value}],{cache:false});const m=r.text.match(/<svg[\s\S]*<\/svg>/);if(!m)throw 0;svg=m[0];$('ai').onerror=()=>$('as').textContent='That drawing did not load. Try again.';$('ai').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);$('ai').alt=$('ap').value;$('ai').hidden=false;$('ad').hidden=!dl;$('as').textContent=''}catch(x){$('as').textContent='Could not draw right now. Please try again later.'}$('ab').disabled=false};
+$('ad').onclick=async()=>{try{await dl.save({filename:'stafia-art.svg',data:svg})}catch(e){$('as').textContent='The picture was not downloaded.'}};
+$('pr').onclick=()=>$('pf').srcdoc='<style>'+$('pc').value+'</style>'+$('ph').value+'<script>'+$('pj').value.replace(/<\/script/gi,'<\\/script')+'<\/script>';
+function qr(){$('qbox').replaceChildren();$('qbox').style.background=$('qb').value;try{if(!window.QRCode)throw 0;new QRCode($('qbox'),{text:$('qt').value||' ',width:180,height:180,colorDark:$('qd').value,colorLight:$('qb').value});$('qm').textContent='Scan it once to check. Dark on light works best.'}catch(e){$('qm').textContent='Could not make the QR code. Try shorter text.'}}
+['qt','qd','qb'].forEach(i=>$(i).oninput=qr);qr();
+async function saveCanvas(c,name){if(!c||!dl)return;c.toBlob(async b=>{try{await dl.save({filename:name,data:b})}catch(e){}})}
+$('qs').onclick=()=>{const src=$('qbox').querySelector('canvas');if(!src)return;const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d');g.fillStyle=$('qb').value;g.fillRect(0,0,220,220);g.drawImage(src,20,20);saveCanvas(c,'stafia-qr.png')};
+let pic=null;
+function card(){const g=$('cv').getContext('2d');g.fillStyle='#0a2a2d';g.fillRect(0,0,640,400);g.fillStyle='#4de1c1';g.fillRect(0,0,640,80);g.fillStyle='#04181a';g.font='bold 36px sans-serif';g.fillText('STAFIA ID',30,54);if(pic){const m=Math.min(pic.width,pic.height);g.drawImage(pic,(pic.width-m)/2,(pic.height-m)/2,m,m,30,120,180,180)}else{g.fillStyle='#4de1c1';g.fillRect(30,120,180,180);g.fillStyle='#04181a';g.font='bold 100px sans-serif';g.fillText('S',90,245)}g.fillStyle='#fff';g.font='bold 44px sans-serif';g.fillText('Shaurya',240,160);g.font='26px sans-serif';[$('cr1').value,'9229090551','@zexistey_aep'].forEach((t,i)=>g.fillText(t,240,210+i*45,380))}
+$('cr1').oninput=card;$('cph').onchange=()=>{const f=$('cph').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{pic=i;card()};i.src=r.result};r.readAsDataURL(f)};card();
+$('cdl').onclick=()=>saveCanvas($('cv'),'stafia-id-card.png');
+const ai=load('ai',{});if(ai.n)$('an').value=ai.n;if(ai.s)$('as2').value=ai.s;if(ai.d===false)$('ad2').checked=false;
+['an','as2','ad2'].forEach(i=>$(i).onchange=()=>save('ai',{n:$('an').value,s:$('as2').value,d:$('ad2').checked}));
+$('ac').onclick=()=>{past=[];hist.length=0;keep();$('log').replaceChildren();$('am').textContent='Chat history cleared.'};
+function stats(){$('sts').replaceChildren(...[['Tasks done',tasks.filter(t=>t.done).length,tasks.length],['Habits done today',habits.filter(h=>h.days.includes(today())).length,habits.length],['Water (goal 8)',glasses,8]].map(([n,v,max])=>{const p=document.createElement('p'),m=document.createElement('progress');p.textContent=n+': '+v+' / '+max;m.max=max||1;m.value=Math.min(v,max||1);m.style.cssText='display:block;width:100%;accent-color:var(--sun)';p.append(m);return p}),Object.assign(document.createElement('p'),{textContent:'Spent this month: '+rs(total())+' · Timeline events: '+life.length}))}
+stats();setInterval(stats,2000);
+let key=null,salt=null;
+const bytes=a=>new Uint8Array(a);
+async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function vault(open){$('vt').hidden=$('vs').hidden=!open;$('vp').hidden=$('vu').hidden=open}
+$('vu').onclick=async()=>{const pw=$('vp').value;if(pw.length<8){$('vm').textContent='Use at least 8 characters.';return}try{const raw=localStorage.getItem('stafia-vault');const v=raw&&JSON.parse(raw);salt=v?bytes(v.salt):crypto.getRandomValues(bytes(16));key=await derive(pw);$('vt').value=v?new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(v.iv)},key,bytes(v.data))):'';$('vp').value='';$('vm').textContent=v?'Unlocked.':'New vault. Write, then save.';vault(true)}catch(e){$('vm').textContent='Could not unlock. Check the passphrase.'}};
+$('vs').onclick=async()=>{try{const iv=crypto.getRandomValues(bytes(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode($('vt').value));localStorage.setItem('stafia-vault',JSON.stringify({salt:[...salt],iv:[...iv],data:[...bytes(data)]}));key=null;$('vt').value='';vault(false);$('vm').textContent='Saved and locked.'}catch(e){$('vm').textContent='Could not save. Copy your notes before leaving.'}};
+$('wb').onclick=()=>{const open=$('wp').hidden;$('wp').hidden=!open;$('wb').setAttribute('aria-expanded',open);if(!open)return;const p=document.createElement('p'),on=k=>document.querySelector('[data-w='+k+']').checked;p.textContent=[on('time')&&new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),on('tasks')&&tasks.filter(t=>!t.done).length+' tasks left',on('water')&&glasses+' glasses',on('money')&&rs(total())+' this month'].filter(Boolean).join(' · ');$('wp').replaceChildren(p,...[['cmd','Command'],['stats','Analytics'],['vault','Vault']].map(([i,t])=>opt(t,()=>{$('wp').hidden=true;go(i)})))};
+const wset=load('widget',{});
+document.querySelectorAll('[data-w]').forEach(c=>{if(c.dataset.w in wset)c.checked=wset[c.dataset.w];c.onchange=()=>{wset[c.dataset.w]=c.checked;save('widget',wset);$('wp').hidden=true}});
+const mine=()=>Object.keys(localStorage).filter(k=>k.startsWith('stafia'));
+$('bk').onclick=async()=>{try{if(!dl)throw 0;await dl.save({filename:'stafia-backup.json',data:JSON.stringify(Object.fromEntries(mine().map(k=>[k,localStorage.getItem(k)])))})}catch(e){$('pm').textContent='The backup was not downloaded.'}};
+$('wipe').onclick=async()=>{const b=$('wipe');if(b.textContent!=='Tap again to erase everything'){b.textContent='Tap again to erase everything';setTimeout(()=>b.textContent='Erase all my data',5000);return}try{await tx('readwrite',st=>st.clear());mine().forEach(k=>localStorage.removeItem(k));location.reload()}catch(e){$('pm').textContent='Could not erase everything.'}};
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('section');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+$('g').addEventListener('submit',()=>{const o=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');o.id='intro';b.textContent='Stafia';t.textContent='Welcome, '+$('gm').value.trim()+'. This is Shaurya\u2019s world.';o.append(document.createElement('i'),b,t);o.onclick=()=>o.remove();document.body.append(o);setTimeout(()=>o.remove(),3800)});
+function tpl(k){document.documentElement.dataset.tpl=k;document.querySelectorAll('[data-tp]').forEach(b=>{const on=b.dataset.tp===k;b.setAttribute('aria-pressed',on);b.style.borderColor=on?'var(--sun)':''});save('tpl',k)}
+document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>tpl(b.dataset.tp));tpl(load('tpl','classic'));
+const net=()=>$('net').hidden=navigator.onLine;addEventListener('online',net);addEventListener('offline',net);net();
+(async()=>{const say2=t=>$('cm').textContent=t,off='Cloud files are not available here. Sign in and open Stafia online.';
+try{const db=window.claude&&await window.claude.use('db'),user=db&&await window.claude.use('user'),id=user&&await user.id();if(!id){say2(off);$('ci').disabled=true;return}
+const base='data/users/'+id,meta=base+'/cloud/meta',parts=f=>base+'/chunks/'+f;
+async function wipeParts(f){for(const d of (await db.collection(parts(f)).get()).docs)await db.doc(parts(f)+'/'+d.id).delete()}
+async function list(){const snap=await db.collection(meta).get();$('cul').replaceChildren(...snap.docs.map(d=>{const m=d.data(),li=document.createElement('li'),n=document.createElement('span');n.textContent=m.name+' ('+Math.ceil(m.size/1024)+' KB)';li.append(n);
+if(dl)li.append(opt('Download',async()=>{try{const c=(await db.collection(parts(d.id)).get()).docs.slice().sort((a,b)=>a.id-b.id),bin=atob(c.map(x=>x.data().b).join(''));await dl.save({filename:m.name,data:new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))])})}catch(e){say2('The file was not downloaded.')}}));
+li.append(opt('Delete',async e=>{const b=e.target;if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}try{await wipeParts(d.id);await db.doc(meta+'/'+d.id).delete();await list()}catch(x){say2('Could not delete.')}}));return li}));say2(snap.docs.length?'':'No cloud files yet.')}
+$('ci').onchange=()=>{const f=$('ci').files[0];if(!f)return;if(f.size>512000){say2('That file is over 500 KB.');$('ci').value='';return}const r=new FileReader();r.onload=async()=>{const b=r.result.split(',')[1]||'',fid='f'+Date.now();say2('Uploading...');try{for(let i=0;i*30000<b.length;i++)await db.doc(parts(fid)+'/'+i).set({b:b.slice(i*30000,(i+1)*30000)});await db.doc(meta+'/'+fid).set({name:f.name,size:f.size});await list()}catch(e){say2('Upload failed. Keep your original file.')}$('ci').value=''};r.readAsDataURL(f)};
+await list()}catch(e){say2(off)}})();
+</script></body></html>
